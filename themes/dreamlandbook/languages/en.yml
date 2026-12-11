@@ -1,0 +1,37 @@
+links:
+  title: Links
+  desc: To apply for a friendship link, please comment below.
+tags:
+  title: Tags
+category:
+  title: Categories
+books:
+  title: Books
+  contents: CONTENTS
+  uncategorized: :( Uncategorized
+search:
+  title: Quick Search
+date_suffix:
+  just: Just
+  min: minutes ago
+  hour: hours ago
+  day: days ago
+  month: months ago
+copy_copyright:
+  author: Author
+  link: Link
+  source: Source
+  info: Copyright is owned by the author. For commercial reprints, please contact the author for authorization. For non-commercial reprints, please indicate the source.
+copy:
+  success: Copy successfully
+  error: Copy error
+  noSupport: The browser does not support
+notice_out_date:
+  message: 'It has been ${days} days since the last update, the content of the article may be outdated.'
+toggle_theme: toggle theme
+toggle_book_content: open catalog
+go_top: go to top
+busuanzi:
+  visitor_count: Visitor Count
+  total_view: Total View
+archive: Archived

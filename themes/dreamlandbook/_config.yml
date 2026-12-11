@@ -1,0 +1,107 @@
+# Site Info
+site:
+  title: 云上驿
+  subtitle: ZXCV10336
+  theme_color: '#009688'
+
+# Header
+nav:
+  - title: 书架
+    icon: ri-book-2-fill
+    url: /books
+  - title: 标签
+    icon: ri-price-tag-3-fill
+    url: /tags
+  - title: 友链
+    icon: ri-emotion-happy-fill
+    url: /links
+  - title: 关于
+    icon: ri-user-3-fill
+    url: /about
+
+# Algolia search
+algolia_search:
+  enable: false
+  hits:
+    per_page: 6
+
+flow_bg: true
+
+post_abstract:
+  enable: false
+  key: ''
+
+# 简体繁体转换按钮
+translate:
+  enable: false
+
+# copy settings
+copy:
+  enable: true
+  copyright:
+    enable: true
+    limit_count: 50
+
+# 文章过期提醒
+noticeOutdate:
+  enable: false
+  style: flat
+  limit_day: 500
+
+favicon: /img/favicon.png
+logo: /img/logo.png
+avatar: /img/avatar.png
+
+title_font:
+  enable: true
+  family: 'Long Cang'
+  font_size: 3.5rem
+
+memos:
+  url: ''
+  limit: 30
+  cover: ''
+
+# 页脚社交图标（key 对应 remixicon：ri-<key>-line）
+links:
+  Github: https://github.com/zxcv10336
+  Mail: mailto:1370773709@qq.com
+
+# analytics
+google_analytics: ''
+baidu_analytics: ''
+
+fancybox: false
+
+mathjax: false
+
+echarts: false
+
+busuanzi: false
+
+mermaid:
+  enable: false
+  theme: default
+
+twikoo:
+  enable: false
+  envId: ''
+  visitor: false
+
+# 静态资源（第三方库全部本地化，避免 CDN 在国内加载失败）
+CDN:
+  internal_provider: local
+  third_party_provider: jsdelivr
+  version: true
+  custom_format:
+  option:
+    remixicon: /pluginsSrc/remixicon/fonts/remixicon.css
+    nprogress_css: /pluginsSrc/nprogress/nprogress.css
+    nprogress: /pluginsSrc/nprogress/nprogress.js
+    jquery: /pluginsSrc/jquery/dist/jquery.min.js
+    heti_add_on_js: /pluginsSrc/heti/umd/heti-addon.min.js
+
+# 额外插入 head / body
+extends:
+  head:
+  body:

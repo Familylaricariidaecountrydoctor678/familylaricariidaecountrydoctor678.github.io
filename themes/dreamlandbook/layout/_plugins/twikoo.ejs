@@ -1,0 +1,14 @@
+<script>
+    async function initComment(){
+        var initOptions = Object.assign(
+            <%- JSON.stringify(theme.twikoo || {}) %>,
+            {
+                el: '#comment',
+                onCommentLoaded: function() {
+                    //
+                }
+            }
+        )
+        await twikoo.init(initOptions)
+    }
+</script>

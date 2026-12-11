@@ -1,19 +1,20 @@
 {
   "name": "zxcv10336-blog",
-  "version": "2.0.0",
+  "version": "3.0.0",
   "private": true,
-  "description": "zxcv10336 的个人站点与博客（Hexo + Maple）",
+  "description": "zxcv10336 的个人站点（Hexo + DreamlandBook）",
   "scripts": {
-    "build": "npm run css && hexo generate",
-    "dev": "npm run css && hexo server",
+    "build": "hexo generate",
+    "dev": "hexo server",
     "clean": "hexo clean",
-    "new": "hexo new",
-    "css": "tailwindcss -c tailwind.config.js -i tailwind.src.css -o themes/maple/source/css/tailwind.css --minify"
+    "new": "hexo new"
   },
   "hexo": {
     "version": "7.3.0"
   },
   "dependencies": {
+    "autoprefixer": "^10.4.14",
+    "front-matter": "^4.0.2",
     "hexo": "^7.3.0",
     "hexo-cli": "^4.3.2",
     "hexo-generator-archive": "^2.0.0",
@@ -21,19 +22,15 @@
     "hexo-generator-feed": "^3.0.0",
     "hexo-generator-index": "^3.0.0",
     "hexo-generator-tag": "^2.0.0",
+    "hexo-pagination": "^4.0.0",
     "hexo-renderer-ejs": "^2.0.0",
     "hexo-renderer-marked": "^7.0.0",
-    "hexo-renderer-stylus": "^3.0.1",
-    "hexo-server": "^3.0.0"
-  },
-  "devDependencies": {
-    "@iconify-json/carbon": "^1.2.30",
-    "@iconify-json/emojione-monotone": "^1.2.1",
-    "@iconify-json/ic": "^1.2.4",
-    "@iconify-json/icon-park-outline": "^1.2.4",
-    "@iconify-json/ion": "^1.2.8",
-    "@iconify-json/ri": "^1.2.10",
-    "@tailwindcss/typography": "^0.5.15",
-    "tailwindcss": "^3.4.17"
+    "hexo-renderer-postcss": "^1.0.1",
+    "hexo-server": "^3.0.0",
+    "postcss": "^8.4.21",
+    "postcss-import": "^15.1.0",
+    "postcss-load-config": "^4.0.1",
+    "tailwindcss": "^3.4.17",
+    "tailwindcss-typography": "^3.1.0"
   }
 }

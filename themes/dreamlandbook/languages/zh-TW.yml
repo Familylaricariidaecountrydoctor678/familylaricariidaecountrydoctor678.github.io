@@ -1,0 +1,37 @@
+links:
+  title: 友情鏈接
+  desc: 申請友鏈請下方評論
+tags:
+  title: 標籤
+category:
+  title: 分類
+books:
+  title: 書架
+  contents: 目錄
+  uncategorized: :( 未分類
+search:
+  title: 快速搜索
+date_suffix:
+  just: 剛剛
+  min: 分鐘前
+  hour: 小時前
+  day: 天前
+  month: 個月前
+copy_copyright:
+  author: 作者
+  link: 連結
+  source: 來源
+  info: 著作權歸作者所有。商業轉載請聯絡作者獲得授權，非商業轉載請註明出處。
+copy:
+  success: 複製成功
+  error: 複製錯誤
+  noSupport: 瀏覽器不支援
+notice_out_date:
+  message: '距離上次更新已過去 ${days} 天，文章中的內容可能已經過時。'
+toggle_theme: 切換主題
+toggle_book_content: 目録
+go_top: 跳轉頂部
+busuanzi:
+  visitor_count: 訪客數
+  total_view: 訪問量
+archive: 彙整

@@ -1,53 +1,24 @@
-# zxcv10336.github.io
+# 云上驿 · zxcv10336 的博客
 
-个人站点与博客，基于 **Hexo 7 + [Maple](https://github.com/xbmlz/hexo-theme-maple) 主题**，静态部署在 GitHub Pages。
+个人站点：安卓折腾记录 + AI 写作工具链。技术栈为 **Hexo 7 + [DreamlandBook](https://github.com/ROYIANS/hexo-theme-dreamlandbook)**（Apache-2.0），书架式目录、手写体站名、深浅色切换。
 
-线上地址：<https://zxcv10336.github.io>
+- 线上地址：<https://zxcv10336.github.io>
+- 文章路径：`/blog/<slug>/`，书架：`/books/`，标签：`/tags/`，关于：`/about/`
 
-## 本地跑
+## 本地开发
 
 ```bash
 npm install
 npm run dev      # http://localhost:4000
-npm run build    # 生成静态文件到 public/
+npm run build    # 产物在 public/
 ```
 
-## 写文章
+## 内容结构
 
-```bash
-npx hexo new "标题"
-```
+文章按「书」分组：`source/_posts/<book>/index.md` 是书的信息（`title` / `category` / `order`），同目录下的 `*.md` 就是这本书的章节。主题的 `scripts/generator/booker.js` 会自动扫描并生成 `/books/<book>/` 目录页。
 
-或者在 `source/_posts/` 新建 `.md`：
+## 说明
 
-```yaml
----
-title: 标题
-date: 2026-12-12 10:00:00
-categories:
-  - 技术
-tags:
-  - LSPosed
-description: 一句话摘要
----
-```
-
-推送 `main` 后 GitHub Actions 自动构建发布。
-
-## 主题改动
-
-主题是 vendored 的（`themes/maple`），做了几处本地化：
-
-- Tailwind 改为**本地编译**（`tailwind.config.js` + `npm run css`），不再依赖 `cdn.tailwindcss.com`
-- Header logo 换成站点标识 `source/images/logo.svg`
-- 归档页年份水印缩小、页脚改为本站作者与当年年份
-- 新增 `layout/page.ejs`（关于页）、`layout/taxonomies.ejs`（分类 / 标签总览）
-
-## 目录
-
-```
-source/_posts/    文章
-source/about/     关于页
-source/images/    头像与 logo
-themes/maple/     主题
-```
+- 字体全部本地化（`themes/dreamlandbook/source/fonts/`）：站名用 Long Cang，正文衬线用 Noto Serif SC，避免 Google Fonts 在国内加载失败。
+- 第三方前端库（remixicon / nprogress / jquery / heti）放在 `themes/dreamlandbook/source/pluginsSrc/`，不走 CDN。
+- 主题 CSS 由 `postcss.config.js` + `tailwind.config.js` 在 `hexo generate` 时编译（`hexo-renderer-postcss`）。
