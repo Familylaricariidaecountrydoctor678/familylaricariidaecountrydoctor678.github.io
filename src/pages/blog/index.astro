@@ -1,0 +1,119 @@
+---
+import Base from '../../layouts/Base.astro';
+import { getCollection } from 'astro:content';
+
+const posts = (await getCollection('blog', ({ data }) => !data.draft)).sort(
+  (a, b) => b.data.date.valueOf() - a.data.date.valueOf()
+);
+
+const allTags = [...new Set(posts.flatMap((p) => p.data.tags))];
+const fmt = (d: Date) =>
+  `${d.getFullYear()}.${String(d.getMonth() + 1).padStart(2, '0')}.${String(d.getDate()).padStart(2, '0')}`;
+const minutes = (body = '') => Math.max(1, Math.round(body.replace(/\s+/g, '').length / 420));
+---
+
+<Base title="文章 · zxcv10336" description="关于安卓定制、LSPosed 模块、AI 写作工具链与踩坑记录。">
+  <section class="wrap page-head">
+    <p class="eyebrow">Writing · {posts.length} 篇</p>
+    <h1>文章</h1>
+    <p class="lede">折腾过程的记录：模块怎么做的、坑踩在哪、工具为什么长这样。</p>
+  </section>
+
+  <section class="wrap">
+    <div class="filter-row">
+      {
+        allTags.map((t) => (
+          <button class="chip tag-btn" data-tag={t}>{t}</button>
+        ))
+      }
+    </div>
+
+    <div class="archive">
+      {
+        posts.map((post) => (
+          <a class="entry" href={`/blog/${post.id}/`} data-tags={post.data.tags.join(",")}>
+            <div class="entry-date">{fmt(post.data.date)}</div>
+            <div class="entry-body">
+              <h2>{post.data.title}</h2>
+              <p>{post.data.description}</p>
+              <div class="entry-meta">
+                <span>{minutes(post.body)} 分钟</span>
+                {post.data.tags.map((t) => <span class="mini">{t}</span>)}
+              </div>
+            </div>
+            <div class="entry-arrow">→</div>
+          </a>
+        ))
+      }
+    </div>
+  </section>
+</Base>
+
+<script>
+  const btns = Array.from(document.querySelectorAll<HTMLButtonElement>('.tag-btn'));
+  const entries = Array.from(document.querySelectorAll<HTMLElement>('.entry'));
+  let current = '';
+
+  for (const btn of btns) {
+    btn.addEventListener('click', () => {
+      const tag = btn.dataset.tag ?? '';
+      current = current === tag ? '' : tag;
+      btns.forEach((b) => b.classList.toggle('active', b.dataset.tag === current));
+      entries.forEach((el) => {
+        const tags = (el.dataset.tags ?? '').split(',');
+        el.style.display = !current || tags.includes(current) ? '' : 'none';
+      });
+    });
+  }
+</script>
+
+<style>
+  .page-head { padding: 64px 24px 32px; }
+  .page-head h1 {
+    margin: 10px 0 12px;
+    font-size: clamp(2.1rem, 5vw, 3rem);
+    letter-spacing: -0.02em;
+  }
+  .lede { color: var(--text-dim); margin: 0; max-width: 52ch; }
+
+  .filter-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 26px; }
+  .tag-btn { cursor: pointer; font-family: var(--mono); transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease; }
+  .tag-btn:hover { border-color: var(--pink); color: #fff; }
+  .tag-btn.active { background: rgba(230, 46, 140, 0.22); border-color: var(--pink); color: #fff; }
+  .entry-body { min-width: 0; }
+
+  .archive { border-top: 1px solid var(--line); margin-bottom: 60px; }
+  .entry {
+    display: grid;
+    grid-template-columns: 110px 1fr 30px;
+    gap: 20px;
+    align-items: start;
+    padding: 24px 6px;
+    border-bottom: 1px solid var(--line);
+    transition: background 0.2s ease;
+  }
+  .entry:hover { background: rgba(255, 255, 255, 0.025); }
+  .entry-date {
+    font-family: var(--mono);
+    font-size: 12.5px;
+    color: var(--text-faint);
+    padding-top: 6px;
+  }
+  .entry-body h2 { margin: 0 0 7px; font-size: 1.12rem; color: #fff; font-weight: 650; }
+  .entry-body p { margin: 0 0 10px; color: var(--text-dim); font-size: 14px; max-width: 64ch; }
+  .entry-meta { display: flex; gap: 10px; align-items: center; font-size: 12px; color: var(--text-faint); }
+  .mini {
+    padding: 1px 8px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.05);
+    font-family: var(--mono);
+    font-size: 11px;
+  }
+  .entry-arrow { color: var(--pink); align-self: center; opacity: 0.7; }
+  .entry:hover .entry-arrow { opacity: 1; }
+
+  @media (max-width: 720px) {
+    .entry { grid-template-columns: 1fr; gap: 6px; padding: 20px 2px; }
+    .entry-arrow { display: none; }
+  }
+</style>
