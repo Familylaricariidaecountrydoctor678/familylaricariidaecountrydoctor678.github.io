@@ -27,6 +27,12 @@
     "hexo-server": "^3.0.0"
   },
   "devDependencies": {
+    "@iconify-json/carbon": "^1.2.30",
+    "@iconify-json/emojione-monotone": "^1.2.1",
+    "@iconify-json/ic": "^1.2.4",
+    "@iconify-json/icon-park-outline": "^1.2.4",
+    "@iconify-json/ion": "^1.2.8",
+    "@iconify-json/ri": "^1.2.10",
     "@tailwindcss/typography": "^0.5.15",
     "tailwindcss": "^3.4.17"
   }
