@@ -1,14 +1,33 @@
 {
-  "name": "zxcv10336-site",
-  "type": "module",
-  "version": "1.0.0",
+  "name": "zxcv10336-blog",
+  "version": "2.0.0",
   "private": true,
+  "description": "zxcv10336 的个人站点与博客（Hexo + Maple）",
   "scripts": {
-    "dev": "astro dev",
-    "build": "astro build",
-    "preview": "astro preview"
+    "build": "npm run css && hexo generate",
+    "dev": "npm run css && hexo server",
+    "clean": "hexo clean",
+    "new": "hexo new",
+    "css": "tailwindcss -c tailwind.config.js -i tailwind.src.css -o themes/maple/source/css/tailwind.css --minify"
+  },
+  "hexo": {
+    "version": "7.3.0"
   },
   "dependencies": {
-    "astro": "^5.6.1"
+    "hexo": "^7.3.0",
+    "hexo-cli": "^4.3.2",
+    "hexo-generator-archive": "^2.0.0",
+    "hexo-generator-category": "^2.0.0",
+    "hexo-generator-feed": "^3.0.0",
+    "hexo-generator-index": "^3.0.0",
+    "hexo-generator-tag": "^2.0.0",
+    "hexo-renderer-ejs": "^2.0.0",
+    "hexo-renderer-marked": "^7.0.0",
+    "hexo-renderer-stylus": "^3.0.1",
+    "hexo-server": "^3.0.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/typography": "^0.5.15",
+    "tailwindcss": "^3.4.17"
   }
 }

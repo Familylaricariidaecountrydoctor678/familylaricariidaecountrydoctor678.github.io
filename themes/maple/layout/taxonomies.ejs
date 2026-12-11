@@ -1,0 +1,16 @@
+<section class="px-6 max-w-prose mx-auto">
+  <div class="flex flex-col h-40 items-center justify-center">
+    <h1 class="site-title text-3xl leading-relaxed"><%= page.type === 'tags' ? '标签' : '分类' %></h1>
+    <p class="text-gray-500 mt-1 text-sm">共 <%= page.type === 'tags' ? site.tags.length : site.categories.length %> 项</p>
+  </div>
+  <div class="flex flex-wrap gap-3 pb-16">
+    <% var list = page.type === 'tags' ? site.tags : site.categories; %>
+    <% list.each(function (item) { %>
+      <a href="<%- url_for(item.path) %>"
+         class="px-4 py-2 rounded-lg border border-gray-200 dark:border-gray-700 text-sm hover:text-main hover:border-main transition-colors">
+        <%= item.name %>
+        <span class="text-gray-400 ml-1"><%= item.length %></span>
+      </a>
+    <% }) %>
+  </div>
+</section>
