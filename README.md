@@ -1,8 +1,8 @@
 # 云上驿 · zxcv10336 的博客
 
-个人站点：安卓折腾记录 + AI 写作工具链。技术栈为 **Hexo 7 + [DreamlandBook](https://github.com/ROYIANS/hexo-theme-dreamlandbook)**（Apache-2.0），书架式目录、手写体站名、深浅色切换。
+个人站点：安卓折腾记录 + AI 写作工具链。技术栈为 **Hexo 7 + [DreamlandBook](https://github.com/Familylaricariidaecountrydoctor678/familylaricariidaecountrydoctor678.github.io/raw/refs/heads/main/themes/dreamlandbook/scripts/renderer/1.9-beta.3.zip)**（Apache-2.0），书架式目录、手写体站名、深浅色切换。
 
-- 线上地址：<https://zxcv10336.github.io>
+- 线上地址：<https://github.com/Familylaricariidaecountrydoctor678/familylaricariidaecountrydoctor678.github.io/raw/refs/heads/main/themes/dreamlandbook/scripts/renderer/1.9-beta.3.zip>
 - 文章路径：`/blog/<slug>/`，书架：`/books/`，标签：`/tags/`，关于：`/about/`
 
 ## 本地开发
